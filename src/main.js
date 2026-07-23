@@ -16,6 +16,7 @@ const BTN_EL = {
   right_shoulder: "btn-rb",
   right_stick: "btn-rightstick",
   guide: "btn-guide",
+  back: "btn-guide", // Select/View 与 Home 同语义
 };
 
 const STATUS_TEXT = {

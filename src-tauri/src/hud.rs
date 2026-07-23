@@ -43,22 +43,30 @@ fn position_bottom_center(window: &tauri::WebviewWindow) -> tauri::Result<()> {
     Ok(())
 }
 
+// NSPanel 的操作必须在主线程执行（SDL 线程直接调用会被 AppKit SIGTRAP 打崩），
+// 所以这里统一经 run_on_main_thread 派发。
 pub fn toggle(app: &AppHandle) {
-    if let Ok(panel) = app.get_webview_panel("hud") {
-        if panel.is_visible() {
-            panel.hide();
-        } else {
-            let _ = app.emit("hud-visible", ());
-            panel.show();
+    let app = app.clone();
+    let _ = app.clone().run_on_main_thread(move || {
+        if let Ok(panel) = app.get_webview_panel("hud") {
+            if panel.is_visible() {
+                panel.hide();
+            } else {
+                let _ = app.emit("hud-visible", ());
+                panel.show();
+            }
         }
-    }
+    });
 }
 
 pub fn show(app: &AppHandle) {
-    if let Ok(panel) = app.get_webview_panel("hud") {
-        if !panel.is_visible() {
-            let _ = app.emit("hud-visible", ());
-            panel.show();
+    let app = app.clone();
+    let _ = app.clone().run_on_main_thread(move || {
+        if let Ok(panel) = app.get_webview_panel("hud") {
+            if !panel.is_visible() {
+                let _ = app.emit("hud-visible", ());
+                panel.show();
+            }
         }
-    }
+    });
 }
