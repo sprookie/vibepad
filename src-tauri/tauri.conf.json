@@ -16,7 +16,7 @@
         "label": "hud",
         "title": "VibePad HUD",
         "width": 760,
-        "height": 200,
+        "height": 480,
         "resizable": false,
         "decorations": false,
         "transparent": true,

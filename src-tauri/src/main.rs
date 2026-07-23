@@ -1,7 +1,9 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod claude_config;
+mod config;
 mod gamepad;
+mod speech;
 mod haptics;
 mod hooks_server;
 mod hud;
@@ -23,7 +25,9 @@ fn main() {
                 eprintln!("[vibepad] hooks 安装失败: {e}");
             }
 
-            let haptic_tx = gamepad::spawn(app.handle().clone());
+            let cfg = config::load();
+            let speech_tx = speech::spawn(app.handle().clone(), cfg.locale.clone());
+            let haptic_tx = gamepad::spawn(app.handle().clone(), cfg, speech_tx);
             hooks_server::spawn(app.handle().clone(), haptic_tx);
             Ok(())
         })

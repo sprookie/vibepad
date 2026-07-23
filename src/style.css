@@ -26,7 +26,10 @@ body {
 
 .hud {
   position: fixed;
-  inset: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  height: 184px;
   border-radius: 20px;
   background: var(--glass);
   -webkit-backdrop-filter: blur(28px) saturate(1.5);
@@ -284,4 +287,75 @@ body {
 
 .caption b {
   color: var(--text);
+}
+
+.caption.voice {
+  color: var(--pink);
+}
+
+/* ── 径向指令轮盘 ────────────────────────── */
+.wheel {
+  position: fixed;
+  left: 50%;
+  bottom: 204px;
+  width: 264px;
+  height: 264px;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+
+.wheel.open {
+  opacity: 1;
+}
+
+.wheel-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  backdrop-filter: blur(28px) saturate(1.5);
+  border: 1px solid var(--edge);
+  box-shadow:
+    0 0 24px rgba(77, 163, 255, 0.18),
+    0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+.wheel-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 108px;
+  text-align: center;
+  font-size: 10px;
+  color: var(--dim);
+  line-height: 1.7;
+}
+
+.wheel-center b {
+  color: var(--text);
+}
+
+.wheel-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 5px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 12px;
+  color: var(--text);
+  white-space: nowrap;
+  transition: all 0.1s;
+}
+
+.wheel-label.selected {
+  background: rgba(77, 163, 255, 0.85);
+  border-color: var(--blue);
+  color: #041020;
+  box-shadow: 0 0 16px rgba(77, 163, 255, 0.8);
+  font-weight: 700;
 }
