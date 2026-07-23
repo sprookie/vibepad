@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>VibePad HUD</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.js" defer></script>
+  </head>
+  <body>
+    <div id="hud" class="hud">
+      <div class="hud-top">
+        <div class="brand"><span class="brand-orb"></span>VIBEPAD</div>
+        <div id="status" class="status" data-state="idle">
+          <span class="status-orb"></span><span id="status-text">待命</span>
+        </div>
+        <div id="pad-info" class="pad-info" data-connected="false">
+          <span class="pad-icon">🎮</span><span id="pad-name">未连接手柄</span>
+        </div>
+      </div>
+
+      <div class="hud-mid">
+        <div class="cluster cluster-left">
+          <div class="trigger" id="btn-lt"><span class="trig-fill"></span><span class="trig-label">LT 🎤</span></div>
+          <div class="bumper" id="btn-lb">LB</div>
+          <div class="dpad">
+            <div class="dp dp-up" id="btn-dpup"></div>
+            <div class="dp dp-left" id="btn-dpleft"></div>
+            <div class="dp dp-mid"></div>
+            <div class="dp dp-right" id="btn-dpright"></div>
+            <div class="dp dp-down" id="btn-dpdown"></div>
+          </div>
+        </div>
+
+        <div class="cluster cluster-center">
+          <div class="home-btn" id="btn-guide">⌂</div>
+          <div id="caption" class="caption">按 <b>⌂</b> 召唤 · <b>A</b> 批准 · <b>B</b> 拒绝 · 按住 <b>LT</b> 说话</div>
+        </div>
+
+        <div class="cluster cluster-right">
+          <div class="face">
+            <div class="fb fb-y" id="btn-north">Y</div>
+            <div class="fb fb-x" id="btn-west">X</div>
+            <div class="fb fb-b" id="btn-east">B</div>
+            <div class="fb fb-a" id="btn-south">A</div>
+          </div>
+          <div class="bumper" id="btn-rb">RB</div>
+          <div class="stick" id="btn-rightstick">RS</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
